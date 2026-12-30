@@ -5,6 +5,9 @@ on:
     branches: [ui-rework]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -17,6 +20,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Apply pending code patch
+        if: hashFiles('.github/patch.py') != ''
+        run: |
+          python3 .github/patch.py
+          rm .github/patch.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Home: folder grid, search bar and resume row"
+          git push
 
       - name: Setup JDK 17
         uses: actions/setup-java@v5
