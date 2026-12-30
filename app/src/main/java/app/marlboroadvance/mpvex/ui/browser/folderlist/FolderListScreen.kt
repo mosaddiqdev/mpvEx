@@ -548,6 +548,7 @@ object FolderListScreen : Screen {
               }
             } else {
               FolderListContent(
+                onSearch = { isSearching = true },
                 folders = filteredFolders,
                 foldersWithNewCount = foldersWithNewCount,
                 recentlyPlayedFilePath = recentlyPlayedFilePath,
@@ -635,6 +636,7 @@ private fun FolderListContent(
   onRefresh: suspend () -> Unit,
   onFolderClick: (VideoFolder) -> Unit,
   onFolderLongClick: (VideoFolder) -> Unit,
+  onSearch: () -> Unit,
 ) {
   val isGridMode = mediaLayoutMode == MediaLayoutMode.GRID
   val showLoading = isLoading && !hasCompletedInitialLoad
@@ -686,6 +688,7 @@ private fun FolderListContent(
     } else {
       if (isGridMode) {
         GridContent(
+          onSearch = onSearch,
           folders = folders,
           foldersWithNewCount = foldersWithNewCount,
           recentlyPlayedFilePath = recentlyPlayedFilePath,
@@ -740,6 +743,7 @@ private fun GridContent(
   selectionManager: app.marlboroadvance.mpvex.ui.browser.selection.SelectionManager<VideoFolder, String>,
   onFolderClick: (VideoFolder) -> Unit,
   onFolderLongClick: (VideoFolder) -> Unit,
+  onSearch: () -> Unit,
 ) {
   Box(modifier = Modifier.fillMaxSize()) {
     LazyVerticalGrid(
@@ -754,6 +758,9 @@ private fun GridContent(
       horizontalArrangement = Arrangement.spacedBy(4.dp),
       verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+      item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
+        HomeHeader(folders = folders, onSearch = onSearch)
+      }
       items(folders.size) { index ->
         val folder = folders[index]
         val isRecentlyPlayed = recentlyPlayedFilePath?.let { filePath ->
@@ -765,7 +772,7 @@ private fun GridContent(
           .find { it.folder.bucketId == folder.bucketId }
           ?.newVideoCount ?: 0
 
-        FolderCard(
+        FolderTile(
           folder = folder,
           isSelected = selectionManager.isSelected(folder),
           isRecentlyPlayed = isRecentlyPlayed,
