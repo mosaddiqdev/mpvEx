@@ -36,6 +36,8 @@ import app.marlboroadvance.mpvex.utils.history.RecentlyPlayedOps
 import app.marlboroadvance.mpvex.utils.media.MediaUtils
 import org.koin.compose.koinInject
 
+private val previewCache = java.util.concurrent.ConcurrentHashMap<String, List<Video>>()
+
 @Composable
 private fun VideoThumb(video: Video?, modifier: Modifier) {
   val repository = koinInject<ThumbnailRepository>()
@@ -130,10 +132,11 @@ fun FolderTile(
   isGridMode: Boolean,
 ) {
   val context = LocalContext.current
-  val videos by produceState(emptyList<Video>(), folder.bucketId, folder.videoCount) {
+  val videos by produceState(previewCache[folder.bucketId].orEmpty(), folder.bucketId, folder.videoCount) {
     value = runCatching {
       MediaFileRepository.getVideosInFolder(context, folder.bucketId).take(3)
     }.getOrDefault(emptyList())
+    previewCache[folder.bucketId] = value
   }
 
   Column(
@@ -152,12 +155,12 @@ fun FolderTile(
     ) {
       Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         VideoThumb(videos.getOrNull(0), Modifier.weight(2f).fillMaxHeight())
-        Column(
+        if (folder.videoCount > 1) Column(
           modifier = Modifier.weight(1f).fillMaxHeight(),
           verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
           VideoThumb(videos.getOrNull(1), Modifier.weight(1f).fillMaxWidth())
-          VideoThumb(videos.getOrNull(2), Modifier.weight(1f).fillMaxWidth())
+          if (folder.videoCount > 2) VideoThumb(videos.getOrNull(2), Modifier.weight(1f).fillMaxWidth())
         }
       }
       if (isSelected) {
@@ -183,7 +186,7 @@ fun FolderTile(
         overflow = TextOverflow.Ellipsis,
       )
       Text(
-        "${folder.videoCount} videos" +
+        (if (folder.videoCount == 1) "1 video" else "${folder.videoCount} videos") +
           (if (newVideoCount > 0) " · $newVideoCount new" else "") +
           (if (isRecentlyPlayed) " · last played" else ""),
         style = MaterialTheme.typography.bodySmall,

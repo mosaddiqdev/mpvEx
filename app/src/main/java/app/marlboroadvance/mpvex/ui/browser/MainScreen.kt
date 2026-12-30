@@ -130,25 +130,7 @@ object MainScreen : Screen {
 
         AnimatedContent(
           targetState = selectedTab,
-          transitionSpec = {
-            // Material 3 Expressive slide-in-fade animation (like Google Phone app)
-            val slideDistance = with(density) { 48.dp.roundToPx() }
-            val animationDuration = 250
-            // Forward slides in from the right, backward from the left
-            val direction = if (targetState > initialState) 1 else -1
-
-            (slideInHorizontally(
-              animationSpec = tween(durationMillis = animationDuration, easing = FastOutSlowInEasing),
-              initialOffsetX = { direction * slideDistance }
-            ) + fadeIn(
-              animationSpec = tween(durationMillis = animationDuration, easing = FastOutSlowInEasing)
-            )) togetherWith (slideOutHorizontally(
-              animationSpec = tween(durationMillis = animationDuration, easing = FastOutSlowInEasing),
-              targetOffsetX = { -direction * slideDistance }
-            ) + fadeOut(
-              animationSpec = tween(durationMillis = animationDuration / 2, easing = FastOutSlowInEasing)
-            ))
-          },
+          transitionSpec = { fadeIn(tween(180, delayMillis = 60)) togetherWith fadeOut(tween(90)) },
           label = "tab_animation"
         ) { targetTab ->
           CompositionLocalProvider(

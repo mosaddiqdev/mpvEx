@@ -373,7 +373,7 @@ object FolderListScreen : Screen {
             onBackClick = null,
             onCancelSelection = { selectionManager.clear() },
             onSortClick = { sortDialogOpen.value = true },
-            onSearchClick = { isSearching = !isSearching },
+            onSearchClick = if (mediaLayoutMode == MediaLayoutMode.GRID) null else { { isSearching = !isSearching } },
             onSettingsClick = {
               backstack.add(app.marlboroadvance.mpvex.ui.preferences.PreferencesScreen)
             },
@@ -753,7 +753,7 @@ private fun GridContent(
       contentPadding = PaddingValues(
         start = 8.dp,
         end = 8.dp,
-        bottom = navigationBarHeight
+        bottom = navigationBarHeight + 96.dp
       ),
       horizontalArrangement = Arrangement.spacedBy(4.dp),
       verticalArrangement = Arrangement.spacedBy(4.dp),
