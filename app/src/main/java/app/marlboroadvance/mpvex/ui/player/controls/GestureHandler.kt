@@ -69,6 +69,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -398,6 +399,7 @@ fun GestureHandler(
           }
 
           var gestureType: String? = null
+          var swipe: LevelSwipe? = null
 
           do {
             val event = awaitPointerEvent()
@@ -437,6 +439,7 @@ fun GestureHandler(
                       "vertical" -> {
                         if ((brightnessGesture || volumeGesture) && !isLongPressing) {
                           isVerticalGestureActive = true
+                          swipe = null
                           startingY = 0f
                           mpvVolumeStartingY = 0f
                           originalVolume = currentVolume
@@ -490,84 +493,40 @@ fun GestureHandler(
                     }
                     "vertical" -> {
                       if ((brightnessGesture || volumeGesture) && !isLongPressing) {
-                        val amount = currentPosition.y - startPosition.y
-
-                        val changeVolume: () -> Unit = {
-                          val isIncreasingVolumeBoost: (Float) -> Boolean = {
-                            volumeBoostingCap > 0 && currentVolume == viewModel.maxVolume &&
-                              (currentMPVVolume ?: 100) - 100 < volumeBoostingCap && amount < 0
+                        val active = swipe ?: run {
+                          // The side is chosen once, where the finger went down.
+                          val onLeft = startPosition.x < size.width / 2
+                          val isBrightness = when {
+                            volumeGesture && brightnessGesture -> onLeft != swapVolumeAndBrightness
+                            else -> brightnessGesture
                           }
-                          val isDecreasingVolumeBoost: (Float) -> Boolean = {
-                            volumeBoostingCap > 0 && currentVolume == viewModel.maxVolume &&
-                              (currentMPVVolume ?: 100) - 100 in 1..volumeBoostingCap && amount > 0
+                          val mpvVolume = currentMPVVolume ?: 100
+                          val level = when {
+                            isBrightness -> currentBrightness
+                            currentVolume == viewModel.maxVolume && mpvVolume > 100 -> 1f + (mpvVolume - 100) / 100f
+                            else -> currentVolume.toFloat() / viewModel.maxVolume
                           }
-
-                          if (isIncreasingVolumeBoost(amount) || isDecreasingVolumeBoost(amount)) {
-                            if (mpvVolumeStartingY == 0f) {
-                              startingY = 0f
-                              originalVolume = currentVolume
-                              mpvVolumeStartingY = currentPosition.y
-                            }
-                            val newMPVVolume = calculateNewVerticalGestureValue(
-                              originalMPVVolume ?: 100,
-                              mpvVolumeStartingY,
-                              currentPosition.y,
-                              mpvVolumeGestureSens,
-                            ).coerceIn(100..volumeBoostingCap + 100)
-
-                            if (newMPVVolume != lastMPVVolumeValue) {
-                              viewModel.changeMPVVolumeTo(newMPVVolume)
-                              lastMPVVolumeValue = newMPVVolume
-                            }
-                          } else {
-                            if (startingY == 0f) {
-                              mpvVolumeStartingY = 0f
-                              originalMPVVolume = currentMPVVolume
-                              startingY = currentPosition.y
-                            }
-                            val newVolume = calculateNewVerticalGestureValue(
-                              originalVolume,
-                              startingY,
-                              currentPosition.y,
-                              volumeGestureSens,
-                            )
-
-                            if (newVolume != lastVolumeValue) {
-                              viewModel.changeVolumeTo(newVolume)
-                              lastVolumeValue = newVolume
-                            }
-                          }
-
-                          viewModel.displayVolumeSlider()
+                          LevelSwipe(isBrightness, level, currentPosition.y).also { swipe = it }
                         }
-                        val changeBrightness: () -> Unit = {
-                          if (startingY == 0f) startingY = currentPosition.y
-                          val newBrightness = calculateNewVerticalGestureValue(
-                            originalBrightness,
-                            startingY,
-                            currentPosition.y,
-                            brightnessGestureSens,
-                          )
 
-                          if (abs(newBrightness - lastBrightnessValue) > 0.001f) {
-                            viewModel.changeBrightnessTo(newBrightness)
-                            lastBrightnessValue = newBrightness
-                          }
-
+                        if (active.isBrightness) {
+                          val level = active.moveTo(currentPosition.y, size.height, 1f)
+                          viewModel.changeBrightnessTo(level)
                           viewModel.displayBrightnessSlider()
-                        }
-
-                        when {
-                          volumeGesture && brightnessGesture -> {
-                            if (swapVolumeAndBrightness) {
-                              if (currentPosition.x > size.width / 2) changeBrightness() else changeVolume()
-                            } else {
-                              if (currentPosition.x < size.width / 2) changeBrightness() else changeVolume()
-                            }
+                        } else {
+                          val boost = volumeBoostingCap.coerceAtLeast(0) / 100f
+                          val level = active.moveTo(currentPosition.y, size.height, 1f + boost)
+                          val volume = (level.coerceAtMost(1f) * viewModel.maxVolume).roundToInt()
+                          val mpvVolume = 100 + ((level - 1f).coerceAtLeast(0f) * 100).roundToInt()
+                          if (volume != active.lastVolume) {
+                            viewModel.changeVolumeTo(volume)
+                            active.lastVolume = volume
                           }
-                          brightnessGesture -> changeBrightness()
-                          volumeGesture -> changeVolume()
-                          else -> {}
+                          if (volumeBoostingCap > 0 && mpvVolume != active.lastMpvVolume) {
+                            viewModel.changeMPVVolumeTo(mpvVolume)
+                            active.lastMpvVolume = mpvVolume
+                          }
+                          viewModel.displayVolumeSlider()
                         }
 
                         change.consume()
