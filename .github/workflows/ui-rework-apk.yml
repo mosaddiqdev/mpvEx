@@ -38,14 +38,33 @@ jobs:
           java-version: 17
           cache: 'gradle'
 
-      - name: Build debug APK
+      # Optimized build (same settings as release), so smoothness can be judged.
+      - name: Build optimized APK
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleStandardDebug
+          ./gradlew assembleStandardPreview
+
+      # A cached test key lets a new build install over the previous one.
+      - name: Restore test signing key
+        uses: actions/cache@v4
+        with:
+          path: test.keystore
+          key: ui-rework-test-keystore-v1
+
+      - name: Sign APK
+        run: |
+          if [ ! -f test.keystore ]; then
+            keytool -genkeypair -keystore test.keystore -storepass android -keypass android \
+              -alias test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Test"
+          fi
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          APK=$(ls app/build/outputs/apk/standard/preview/*arm64-v8a*.apk)
+          "$APKSIGNER" sign --ks test.keystore --ks-pass pass:android --key-pass pass:android \
+            --out mpvex-test-arm64-v8a.apk "$APK"
 
       - name: Upload arm64 APK
         uses: actions/upload-artifact@v4
         with:
-          name: mpvex-debug-arm64-v8a
-          path: app/build/outputs/apk/standard/debug/*arm64-v8a*.apk
+          name: mpvex-test-arm64-v8a
+          path: mpvex-test-arm64-v8a.apk
           if-no-files-found: error
