@@ -28,7 +28,7 @@ jobs:
           rm .github/patch.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Restore original screens and improve volume and brightness swipes"
+          git commit -am "Apply UI code changes"
           git push
 
       - name: Setup JDK 17
