@@ -286,8 +286,8 @@ fun PlayerControls(
             .background(
               Brush.verticalGradient(
                 Pair(0f, Color.Black),
-                Pair(.4f, Color.Transparent),
-                Pair(.6f, Color.Transparent),
+                Pair(.4f, Color.Black.copy(alpha = 0.4f)),
+                Pair(.6f, Color.Black.copy(alpha = 0.4f)),
                 Pair(1f, Color.Black),
               ),
               alpha = transparentOverlay,
@@ -671,7 +671,7 @@ fun PlayerControls(
                     shape = CircleShape,
                     color =
                       if (!hideBackground) {
-                        MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f)
+                        androidx.compose.ui.graphics.Color.Transparent
                       } else {
                         Color.Transparent
                       },
@@ -680,7 +680,7 @@ fun PlayerControls(
                     shadowElevation = 0.dp,
                     border =
                       if (!hideBackground) {
-                        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                        BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent)
                       } else {
                         null
                       },
@@ -721,21 +721,11 @@ fun PlayerControls(
                           },
                         ),
                     shape = CircleShape,
-                    color =
-                      if (!hideBackground) {
-                        MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f)
-                      } else {
-                        Color.Transparent
-                      },
-                    contentColor = if (hideBackground) controlColor else MaterialTheme.colorScheme.onSurface,
+                    color = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     tonalElevation = 0.dp,
                     shadowElevation = 0.dp,
-                    border =
-                      if (!hideBackground) {
-                        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                      } else {
-                        null
-                      },
+                    border = null,
                   ) {
                     Image(
                       painter = rememberAnimatedVectorPainter(icon, paused == false),
@@ -769,7 +759,7 @@ fun PlayerControls(
                     shape = CircleShape,
                     color =
                       if (!hideBackground) {
-                        MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f)
+                        androidx.compose.ui.graphics.Color.Transparent
                       } else {
                         Color.Transparent
                       },
@@ -778,7 +768,7 @@ fun PlayerControls(
                     shadowElevation = 0.dp,
                     border =
                       if (!hideBackground) {
-                        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                        BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent)
                       } else {
                         null
                       },
@@ -820,21 +810,11 @@ fun PlayerControls(
                         },
                       ),
                   shape = CircleShape,
-                  color =
-                    if (!hideBackground) {
-                      MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f)
-                    } else {
-                      Color.Transparent
-                    },
-                  contentColor = if (hideBackground) controlColor else MaterialTheme.colorScheme.onSurface,
+                  color = MaterialTheme.colorScheme.primary,
+                  contentColor = MaterialTheme.colorScheme.onPrimary,
                   tonalElevation = 0.dp,
                   shadowElevation = 0.dp,
-                  border =
-                    if (!hideBackground) {
-                      BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                    } else {
-                      null
-                    },
+                  border = null,
                 ) {
                   Image(
                     painter = rememberAnimatedVectorPainter(icon, paused == false),

@@ -73,13 +73,13 @@ fun SpeedControlSlider(
   // Use a Surface with less rounded corners instead of CircleShape
   Surface(
     shape = RoundedCornerShape(12.dp),
-    color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+    color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.65f),
     contentColor = MaterialTheme.colorScheme.onSurface,
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
     border = BorderStroke(
       1.dp,
-      MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+      androidx.compose.ui.graphics.Color.Transparent,
     ),
     modifier = modifier.animateContentSize(),
   ) {
@@ -200,11 +200,11 @@ fun CompactSpeedIndicator(
     horizontalArrangement = Arrangement.Center,
     modifier = modifier
       .background(
-        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+        color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.65f),
         shape = RoundedCornerShape(100.dp)
       )
       .border(
-        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+        BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
         shape = RoundedCornerShape(100.dp)
       )
       .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.small)

@@ -140,9 +140,7 @@ fun RenderPlayerButton(
           if (hideBackground) {
             Color.Transparent
           } else {
-            MaterialTheme.colorScheme.surfaceContainer.copy(
-              alpha = 0.55f,
-            )
+            androidx.compose.ui.graphics.Color.Transparent
           },
         contentColor = if (hideBackground) controlColor else MaterialTheme.colorScheme.onSurface,
         tonalElevation = 0.dp,
@@ -153,7 +151,7 @@ fun RenderPlayerButton(
           } else {
             BorderStroke(
               1.dp,
-              MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+              androidx.compose.ui.graphics.Color.Transparent,
             )
           },
       ) {
@@ -213,13 +211,13 @@ fun RenderPlayerButton(
       if (isSpeedNonOne) {
         Surface(
           shape = CircleShape,
-          color = if (hideBackground) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+          color = if (hideBackground) Color.Transparent else androidx.compose.ui.graphics.Color.Transparent,
           contentColor = if (hideBackground) controlColor else MaterialTheme.colorScheme.onSurface,
           tonalElevation = 0.dp,
           shadowElevation = 0.dp,
           border = if (hideBackground) null else BorderStroke(
             1.dp,
-            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+            androidx.compose.ui.graphics.Color.Transparent,
           ),
           modifier = Modifier
             .height(buttonSize)
@@ -272,9 +270,7 @@ fun RenderPlayerButton(
           if (hideBackground) {
             Color.Transparent
           } else {
-            MaterialTheme.colorScheme.surfaceContainer.copy(
-              alpha = 0.55f,
-            )
+            androidx.compose.ui.graphics.Color.Transparent
           },
         contentColor = if (hideBackground) controlColor else MaterialTheme.colorScheme.onSurface,
         tonalElevation = 0.dp,
@@ -285,7 +281,7 @@ fun RenderPlayerButton(
           } else {
             BorderStroke(
               1.dp,
-              MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+              androidx.compose.ui.graphics.Color.Transparent,
             )
           },
         modifier = Modifier
@@ -346,8 +342,8 @@ fun RenderPlayerButton(
         if (expanded) {
           Surface(
             shape = MaterialTheme.shapes.extraLarge,
-            color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
-            border = if (hideBackground) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+            color = androidx.compose.ui.graphics.Color.Transparent,
+            border = if (hideBackground) null else BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
             modifier = Modifier.height(buttonSize),
           ) {
             Row(
@@ -381,8 +377,8 @@ fun RenderPlayerButton(
               if (isSnapshotLoading) {
                 Surface(
                   shape = CircleShape,
-                  color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
-                  border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+                  color = androidx.compose.ui.graphics.Color.Transparent,
+                  border = BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
                   modifier = Modifier.size(buttonSize - 4.dp),
                 ) {
                   Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
@@ -397,8 +393,8 @@ fun RenderPlayerButton(
                 @OptIn(ExperimentalFoundationApi::class)
                 Surface(
                   shape = CircleShape,
-                  color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
-                  border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+                  color = androidx.compose.ui.graphics.Color.Transparent,
+                  border = BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
                   modifier = Modifier
                     .size(buttonSize - 4.dp)
                     .clip(CircleShape)
@@ -462,13 +458,13 @@ fun RenderPlayerButton(
         @OptIn(ExperimentalFoundationApi::class)
         Surface(
           shape = CircleShape,
-          color = if (hideBackground) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+          color = if (hideBackground) Color.Transparent else androidx.compose.ui.graphics.Color.Transparent,
           contentColor = if (hideBackground) controlColor else MaterialTheme.colorScheme.onSurface,
           tonalElevation = 0.dp,
           shadowElevation = 0.dp,
           border = if (hideBackground) null else BorderStroke(
             1.dp,
-            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+            androidx.compose.ui.graphics.Color.Transparent,
           ),
           modifier = Modifier
             .height(buttonSize)
@@ -684,9 +680,9 @@ fun RenderPlayerButton(
       }
       Surface(
         shape = CircleShape,
-        color = if (hideBackground) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+        color = if (hideBackground) Color.Transparent else androidx.compose.ui.graphics.Color.Transparent,
         contentColor = vFlipColor,
-        border = if (hideBackground) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+        border = if (hideBackground) null else BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
         modifier = Modifier
           .size(buttonSize)
           .clip(CircleShape)
@@ -723,8 +719,8 @@ fun RenderPlayerButton(
         if (expanded) {
           Surface(
             shape = MaterialTheme.shapes.extraLarge,
-            color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
-            border = if (hideBackground) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+            color = androidx.compose.ui.graphics.Color.Transparent,
+            border = if (hideBackground) null else BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
             modifier = Modifier.height(buttonSize),
           ) {
             Row(
@@ -760,8 +756,8 @@ fun RenderPlayerButton(
               // Clear/Close Button - always has background
               Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+                color = androidx.compose.ui.graphics.Color.Transparent,
+                border = BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
                 modifier = Modifier
                   .size(buttonSize - 4.dp)
                   .clip(CircleShape)
@@ -810,8 +806,8 @@ fun RenderPlayerButton(
           // Collapsed: Show Autorenew icon
           Surface(
             shape = CircleShape,
-            color = if (hideBackground) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
-            border = if (hideBackground) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+            color = if (hideBackground) Color.Transparent else androidx.compose.ui.graphics.Color.Transparent,
+            border = if (hideBackground) null else BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
             modifier = Modifier
               .size(buttonSize)
               .clip(CircleShape)

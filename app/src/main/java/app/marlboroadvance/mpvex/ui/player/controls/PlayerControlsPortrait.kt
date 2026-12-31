@@ -83,9 +83,7 @@ fun TopPlayerControlsPortrait(
               if (hideBackground) {
                 Color.Transparent
               } else {
-                MaterialTheme.colorScheme.surfaceContainer.copy(
-                  alpha = 0.55f,
-                )
+                androidx.compose.ui.graphics.Color.Transparent
               },
             contentColor = if (hideBackground) controlColor else MaterialTheme.colorScheme.onSurface,
             tonalElevation = 0.dp,
@@ -96,7 +94,7 @@ fun TopPlayerControlsPortrait(
               } else {
                 BorderStroke(
                   1.dp,
-                  MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+                  androidx.compose.ui.graphics.Color.Transparent,
                 )
               },
           ) {

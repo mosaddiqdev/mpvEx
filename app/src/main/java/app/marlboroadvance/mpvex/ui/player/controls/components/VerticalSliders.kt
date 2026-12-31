@@ -66,7 +66,7 @@ fun VerticalSlider(
         .background(MaterialTheme.colorScheme.background)
         .border(
           width = 1.dp,
-          color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+          color = androidx.compose.ui.graphics.Color.Transparent,
           shape = RoundedCornerShape(16.dp),
         ),
     contentAlignment = Alignment.BottomCenter,
@@ -111,7 +111,7 @@ fun VerticalSlider(
         .background(MaterialTheme.colorScheme.background)
         .border(
           width = 1.dp,
-          color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+          color = androidx.compose.ui.graphics.Color.Transparent,
           shape = RoundedCornerShape(16.dp),
         ),
     contentAlignment = Alignment.BottomCenter,
@@ -148,11 +148,11 @@ fun BrightnessSlider(
   Surface(
     modifier = modifier,
     shape = RoundedCornerShape(20.dp),
-    color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+    color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.65f),
     contentColor = MaterialTheme.colorScheme.onSurface,
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+    border = BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
   ) {
     Column(
       modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp),
@@ -193,11 +193,11 @@ fun VolumeSlider(
   Surface(
     modifier = modifier,
     shape = RoundedCornerShape(20.dp),
-    color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+    color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.65f),
     contentColor = MaterialTheme.colorScheme.onSurface,
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+    border = BorderStroke(1.dp, androidx.compose.ui.graphics.Color.Transparent),
   ) {
     Column(
       modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp),

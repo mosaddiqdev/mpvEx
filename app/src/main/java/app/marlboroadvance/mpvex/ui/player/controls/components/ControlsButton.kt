@@ -61,7 +61,7 @@ fun ControlsButton(
           indication = ripple(),
         ),
     shape = CircleShape,
-    color = if (hideBackground) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+    color = if (hideBackground) Color.Transparent else androidx.compose.ui.graphics.Color.Transparent,
     contentColor = color ?: MaterialTheme.colorScheme.onSurface,
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
@@ -71,7 +71,7 @@ fun ControlsButton(
       } else {
         BorderStroke(
           1.dp,
-          MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+          androidx.compose.ui.graphics.Color.Transparent,
         )
       },
   ) {

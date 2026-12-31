@@ -37,13 +37,13 @@ fun PlayerUpdate(
 ) {
   Surface(
     shape = CircleShape,
-    color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+    color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.65f),
     contentColor = MaterialTheme.colorScheme.onSurface,
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
     border = BorderStroke(
       1.dp,
-      MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+      androidx.compose.ui.graphics.Color.Transparent,
     ),
     modifier = modifier
       .height(45.dp)
