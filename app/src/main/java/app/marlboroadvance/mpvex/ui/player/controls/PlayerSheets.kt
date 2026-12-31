@@ -176,6 +176,9 @@ fun PlayerSheets(
         onDismissRequest = onDismissRequest,
         onEnterFiltersPanel = { onOpenPanel(Panels.VideoFilters) },
         onAnime4KChanged = { },
+        extraContent = {
+          app.marlboroadvance.mpvex.ui.player.controls.HiddenButtons(viewModel, chapters, onShowSheet, onOpenPanel)
+        },
       )
     }
 
